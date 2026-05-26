@@ -1,0 +1,84 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.split {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 좌: 원문 영역 */
+.textPane {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--cream);
+  border-right: 1px solid var(--divider);
+  -webkit-overflow-scrolling: touch;
+}
+
+.textContent {
+  padding: 48px 40px 48px 52px;
+  max-width: 540px;
+}
+
+.line {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 2.1;
+  color: var(--ink);
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 우: 툴바 + 캔버스 */
+.canvasSection {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.canvasArea {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* CSS 가이드라인 (캔버스 위에 오버레이) */
+.guideLines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 39px,
+    #e8e0d0 39px,
+    #e8e0d0 40px
+  );
+  background-position: 0 56px;
+}
+
+.completeBtn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  padding: 12px 28px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 2px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(44,40,37,0.2);
+}

@@ -1,0 +1,120 @@
+.page {
+  min-height: 100dvh;
+  background: var(--cream);
+  padding: 0;
+}
+
+.header {
+  padding: 56px 40px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--divider);
+}
+
+.title {
+  font-family: var(--font-ui);
+  font-size: 36px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  letter-spacing: 0.06em;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.adminBtn {
+  padding: 7px 18px;
+  background: none;
+  border: 1px solid var(--muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+}
+
+.signOutBtn {
+  padding: 7px 18px;
+  background: none;
+  border: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+}
+
+.grid {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--divider);
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: var(--cream);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.card:active {
+  background: var(--paper);
+}
+
+.cardTitle {
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.arrow {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  padding: 60px 0;
+  background: var(--cream);
+  font-style: italic;
+}
+
+.loading {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-style: italic;
+}

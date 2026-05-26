@@ -1,0 +1,26 @@
+:root {
+  --font-ui: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
+  --cream: #f5f0e8;
+  --paper: #fdf9f3;
+  --ink: #2c2825;
+  --muted: #9a9180;
+  --rule: #e8e0d0;
+  --divider: #ddd5c4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-ui);
+  overscroll-behavior: none;
+}
+
+#root { height: 100%; }
+button, input, textarea { font-family: inherit; }

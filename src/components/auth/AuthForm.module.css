@@ -1,0 +1,99 @@
+.container {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+}
+
+.card {
+  background: var(--paper);
+  padding: 56px 48px;
+  width: 100%;
+  max-width: 380px;
+  border: 1px solid var(--divider);
+}
+
+.title {
+  font-family: var(--font-ui);
+  font-size: 32px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink);
+  text-align: center;
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 40px;
+  letter-spacing: 0.08em;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  border-bottom: 1.5px solid var(--muted);
+  border-radius: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  background: transparent;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+
+.input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.error {
+  font-size: 13px;
+  color: #b84a4a;
+  margin: 0;
+  font-family: var(--font-ui);
+}
+
+.button {
+  margin-top: 8px;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+.toggle {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
