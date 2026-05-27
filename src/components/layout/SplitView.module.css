@@ -32,6 +32,8 @@
   color: var(--ink);
   margin: 0;
   word-break: keep-all;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* 우: 툴바 + 캔버스 */

@@ -7,6 +7,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
   const isDrawing = useRef(false)
   const lastPoint = useRef(null)
   const lastMid = useRef(null)
+  const lastPressure = useRef(0.5)
 
   useImperativeHandle(ref, () => ({
     getCanvas: () => canvasRef.current,
@@ -40,21 +41,31 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
     canvas.height = rect.height * dpr
     const ctx = canvas.getContext('2d')
     ctx.scale(dpr, dpr)
+
+    // 손바닥 터치로 인한 텍스트 선택 방지
+    const prevent = (e) => e.preventDefault()
+    document.addEventListener('touchstart', prevent, { passive: false })
+    document.addEventListener('touchmove', prevent, { passive: false })
+    return () => {
+      document.removeEventListener('touchstart', prevent)
+      document.removeEventListener('touchmove', prevent)
+    }
   }, [])
 
   function getPos(e) {
     const canvas = canvasRef.current
     const rect = canvas.getBoundingClientRect()
-    const touch = e.touches?.[0] ?? e
     return {
-      x: touch.clientX - rect.left,
-      y: touch.clientY - rect.top,
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
     }
   }
 
   function startDraw(e) {
+    if (e.pointerType !== 'pen') return
     e.preventDefault()
     isDrawing.current = true
+    lastPressure.current = e.pressure > 0 ? e.pressure : 0.5
     const pos = getPos(e)
     lastPoint.current = pos
     lastMid.current = pos
@@ -66,6 +77,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
   }
 
   function draw(e) {
+    if (e.pointerType !== 'pen') return
     e.preventDefault()
     if (!isDrawing.current) return
 
@@ -77,8 +89,9 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
     const midX = (prev.x + current.x) / 2
     const midY = (prev.y + current.y) / 2
 
-    // 필압 (Apple Pencil: 0~1, 마우스: 0 → 0.5로 처리)
-    const pressure = e.pressure > 0 ? e.pressure : 0.5
+    // pressure가 0이면 마지막 유효 압력값 유지 (선 끊김 방지)
+    if (e.pressure > 0) lastPressure.current = e.pressure
+    const pressure = lastPressure.current
 
     ctx.beginPath()
     ctx.moveTo(lastMid.current.x, lastMid.current.y)
@@ -98,7 +111,6 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
       ctx.globalCompositeOperation = 'source-over'
       ctx.strokeStyle = color
       ctx.globalAlpha = 1
-      // 필압에 따른 굵기 변화
       ctx.lineWidth = Math.max(0.5, lineWidth * (0.4 + pressure * 1.2))
     }
 
@@ -112,6 +124,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
   }
 
   function stopDraw(e) {
+    if (e.pointerType !== 'pen') return
     e.preventDefault()
     if (isDrawing.current) {
       isDrawing.current = false
