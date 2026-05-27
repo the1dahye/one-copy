@@ -62,7 +62,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
   }
 
   function startDraw(e) {
-    if (e.pointerType !== 'pen') return
+    if (e.pointerType === 'touch') return
     e.preventDefault()
     isDrawing.current = true
     lastPressure.current = e.pressure > 0 ? e.pressure : 0.5
@@ -77,7 +77,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
   }
 
   function draw(e) {
-    if (e.pointerType !== 'pen') return
+    if (e.pointerType === 'touch') return
     e.preventDefault()
     if (!isDrawing.current) return
 
@@ -124,7 +124,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas({ tool, color, lineWidth
   }
 
   function stopDraw(e) {
-    if (e.pointerType !== 'pen') return
+    if (e.pointerType === 'touch') return
     e.preventDefault()
     if (isDrawing.current) {
       isDrawing.current = false
